@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Aluminauti</title>
+<meta name="description" content="Questions, quotes or shop visits — reach Aluminauti however works for you.">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="contact">
+<!--#include virtual="/partials/header.html" -->
+
+<main>
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <span class="kick">Contact</span>
+        <h1 style="font-size:34px;margin:10px 0 8px">Get in touch</h1>
+        <p class="muted" style="margin-bottom:20px">Questions, quotes or shop visits — reach us however works.</p>
+
+        <div style="display:grid;gap:14px">
+          <div class="card"><div class="kick" style="margin-bottom:4px">Shop</div><strong style="font-family:var(--font-heading);font-size:16px">123 Fabricator Way, City, ST</strong></div>
+          <div class="card"><div class="kick" style="margin-bottom:4px">Phone / Email</div><strong style="font-family:var(--font-heading);font-size:16px">(555) 555-0100 &middot; shop@aluminauti.com</strong></div>
+          <div class="card"><div class="kick" style="margin-bottom:4px">Hours</div><strong style="font-family:var(--font-heading);font-size:16px">Mon&ndash;Fri 7am&ndash;5pm</strong></div>
+        </div>
+        <p class="form-note mt-lg">Short contact form + full shop details + map. Map placeholder drops in an embed later.</p>
+      </div>
+      <div>
+        <div class="ph ph--md" style="height:220px"><b>Map embed</b></div>
+        <form data-quote-form style="margin-top:18px;display:grid;gap:12px">
+          <div class="field"><label for="ct-name">Name</label><input class="input" id="ct-name" name="name" required></div>
+          <div class="field"><label for="ct-email">Email</label><input class="input" type="email" id="ct-email" name="email" required></div>
+          <div class="field"><label for="ct-message">Message</label><textarea class="input" id="ct-message" name="message" rows="4"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Send message</button>
+          <div class="form-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--#include virtual="/partials/footer.html" -->
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Aluminauti</title>
+<meta name="description" content="Real aluminum projects across marine, automotive, structural, and custom work.">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="portfolio">
+<!--#include virtual="/partials/header.html" -->
+
+<main>
+  <section class="section section--tight">
+    <div class="container">
+      <span class="kick">Our work</span>
+      <h1 style="font-size:36px;margin:10px 0 8px">Portfolio</h1>
+      <p class="muted">Real aluminum projects across marine, automotive, structural &amp; custom work.</p>
+    </div>
+  </section>
+
+  <div class="container filter-bar" id="filter-bar">
+    <span class="tag tag-outline" data-filter="all">All</span>
+    <span class="tag tag-neutral" data-filter="marine">Marine</span>
+    <span class="tag tag-neutral" data-filter="automotive">Automotive</span>
+    <span class="tag tag-neutral" data-filter="structural">Structural</span>
+    <span class="tag tag-neutral" data-filter="custom">Custom</span>
+    <span class="tag tag-neutral" data-filter="repair">Repair</span>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3" id="project-grid">
+        <figure class="card" style="padding:0;overflow:hidden" data-category="marine">
+          <div class="ph ph--sm" style="border-radius:0;border:0"><b>Aluminum boat hull</b></div>
+          <figcaption style="padding:14px 16px">
+            <span class="tag tag-accent" style="margin-bottom:8px">Marine</span>
+            <div class="card-title" style="font-size:16px">24ft custom hull</div>
+          </figcaption>
+        </figure>
+        <figure class="card" style="padding:0;overflow:hidden" data-category="automotive">
+          <div class="ph ph--sm" style="border-radius:0;border:0"><b>Off-road bumper</b></div>
+          <figcaption style="padding:14px 16px">
+            <span class="tag tag-accent" style="margin-bottom:8px">Automotive</span>
+            <div class="card-title" style="font-size:16px">Front winch bumper</div>
+          </figcaption>
+        </figure>
+        <figure class="card" style="padding:0;overflow:hidden" data-category="structural">
+          <div class="ph ph--sm" style="border-radius:0;border:0"><b>Architectural rail</b></div>
+          <figcaption style="padding:14px 16px">
+            <span class="tag tag-accent" style="margin-bottom:8px">Structural</span>
+            <div class="card-title" style="font-size:16px">Cable stair railing</div>
+          </figcaption>
+        </figure>
+        <figure class="card" style="padding:0;overflow:hidden" data-category="custom">
+          <div class="ph ph--sm" style="border-radius:0;border:0"><b>Fuel tank</b></div>
+          <figcaption style="padding:14px 16px">
+            <span class="tag tag-accent" style="margin-bottom:8px">Custom</span>
+            <div class="card-title" style="font-size:16px">Baffled fuel tank</div>
+          </figcaption>
+        </figure>
+        <figure class="card" style="padding:0;overflow:hidden" data-category="automotive">
+          <div class="ph ph--sm" style="border-radius:0;border:0"><b>Roll cage</b></div>
+          <figcaption style="padding:14px 16px">
+            <span class="tag tag-accent" style="margin-bottom:8px">Automotive</span>
+            <div class="card-title" style="font-size:16px">Trophy truck cage</div>
+          </figcaption>
+        </figure>
+        <figure class="card" style="padding:0;overflow:hidden" data-category="structural">
+          <div class="ph ph--sm" style="border-radius:0;border:0"><b>Entry canopy</b></div>
+          <figcaption style="padding:14px 16px">
+            <span class="tag tag-accent" style="margin-bottom:8px">Structural</span>
+            <div class="card-title" style="font-size:16px">Storefront canopy</div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="text-center mt-lg">
+        <button class="btn btn-secondary" id="load-more">Load more</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--#include virtual="/partials/footer.html" -->
+<script>
+  (function () {
+    var bar = document.getElementById("filter-bar");
+    var grid = document.getElementById("project-grid");
+    if (!bar || !grid) return;
+    bar.addEventListener("click", function (e) {
+      var tag = e.target.closest("[data-filter]");
+      if (!tag) return;
+      bar.querySelectorAll(".tag").forEach(function (t) {
+        t.classList.remove("tag-outline");
+        t.classList.add("tag-neutral");
+      });
+      tag.classList.remove("tag-neutral");
+      tag.classList.add("tag-outline");
+      var filter = tag.getAttribute("data-filter");
+      grid.querySelectorAll("[data-category]").forEach(function (card) {
+        card.style.display = (filter === "all" || card.getAttribute("data-category") === filter) ? "" : "none";
+      });
+    });
+  })();
+</script>
+</body>
+</html>
